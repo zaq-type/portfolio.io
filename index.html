@@ -309,6 +309,9 @@
     .tags{display:flex;flex-wrap:wrap;margin-top:10px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
     .tag + .tag::before{content:"/";margin:0 .7em;color:var(--red)}
 
+    /* 日本語を文節で折り返す（対応ブラウザのみ） */
+    .card h5,.card p,.quick li,#modalTitle{line-break:strict;word-break:auto-phrase}
+
     /* 画像がまだ無いときの表示 */
     .thumb:not(:has(img)),
     .project-visual:not(:has(img)){display:grid;place-items:center;background:rgba(255,255,255,.55)}
@@ -390,6 +393,7 @@
     .media:empty{display:none}
     .media.is-multi{grid-template-columns:repeat(3,minmax(0,1fr))}
     .media.is-multi img:first-child{grid-column:1/-1}
+    .media:not(.has-video) img.is-tall:first-child{width:auto;max-width:100%;max-height:70svh;justify-self:center}
     .media.is-multi img:not(:first-child){aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:12px}
     .video{margin-top:26px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
     .video:empty{display:none}
@@ -515,8 +519,8 @@
           <h4>Quick Info</h4>
           <p class="sub">制作中のプロジェクトや進行状況</p>
           <ul>
-            <li>Shapes vol.2 △triangle — 終了</li>
-            <li>次回学内コピーライブ企画 — 構想段階</li>
+            <li>X-model 次回学内コピーライブ — 構想段階</li>
+            <li>脳髄は物を考えるところに非ず — 予定していた展示をすべて終了</li>
           </ul>
         </aside>
       </div>
@@ -608,7 +612,7 @@
 本作の体験者は、仮想空間の中で自分の脳髄を掴み取り、投げ捨てることができる。脳を手放してもなお続いていく意識を通して、「考えているのは本当に脳なのか」を身体で問い直す。</p>
             <dl class="credit">
               <div><dt>担当</dt><dd>企画発案 / ハードウェア制作</dd></div>
-              <div><dt>チーム</dt><dd>ノーバーグ（大阪芸術大学 芸術学部 アートサイエンス学科）</dd></div>
+              <div><dt>チーム</dt><dd>Noh Berg Collective（大阪芸術大学 芸術学部 アートサイエンス学科）</dd></div>
             </dl>
             <div class="tags"><span class="tag">XR</span><span class="tag">VR</span><span class="tag">ハードウェア</span></div>
             <div class="project-links">
@@ -624,7 +628,100 @@
           </div>
           <div class="grid cols-3 stagger">
 
-            <!-- 展示カード：コピーして増やせます（data-video に YouTube の動画IDを入れると詳細に動画が出ます） -->
+            <!-- 展示カード：新しい順。コピーして増やせます（data-video に YouTube の動画IDを入れると詳細に動画が出ます） -->
+            <!-- TODO: 公式の結果ページが出たら、リンクを追記 -->
+            <article class="card reveal" data-title="メタバースコンペティション2026" data-desc="東京大学バーチャルリアリティ教育研究センターが主催する、学生のXR作品のコンペティション。10月のオンライン予選で発表された14作品から本戦の6作品に選ばれ、東京大学 本郷キャンパスで展示した。
+
+受賞：優秀作品賞 / 企業賞" data-media="images/opt/nozui_metaverse_2.webp | images/opt/nozui_metaverse.webp | images/opt/nozui_metaverse_3.webp" data-link="">
+              <div class="thumb"><img src="images/opt/nozui_metaverse_2.webp" alt="メタバースコンペティション2026 の展示ブース" loading="lazy" decoding="async"></div>
+              <div class="card-body">
+                <span class="meta">2026.12.18–19 — 東京大学（東京）</span>
+                <h5>メタバースコンペティション2026</h5>
+                <p>優秀作品賞・企業賞 受賞</p>
+                <div class="tags"><span class="tag">Exhibition</span><span class="tag">Award</span></div>
+              </div>
+              <div class="card-links" hidden>
+                <a href="https://vr.u-tokyo.ac.jp/2026/11/27/%e3%83%a1%e3%82%bf%e3%83%90%e3%83%bc%e3%82%b9%e3%82%b3%e3%83%b3%e3%83%9a%e3%83%86%e3%82%a3%e3%82%b7%e3%83%a7%e3%83%b32026-%e4%b8%80%e8%88%ac%e5%85%ac%e9%96%8b%e4%bd%93%e9%a8%93%e4%bc%9a%e3%81%ae/">公式のお知らせ</a>
+              </div>
+            </article>
+
+            <article class="card reveal" data-title="第18回 高円宮殿下記念 根付コンペティション" data-desc="「脳髄は物を考えるところに非ず」と同じ題名で、手のひらに収まる根付をチーム7名で共同制作した。
+
+脳の触感をウレタンゲルで再現し、手の中で転がせる形に仕上げた。柔らかい素材でも根付として使えるよう、紐を通す部分には別の素材を埋め込んでいる。本来は手を動かす側の脳が、手に転がされる。その逆転から、意識のありかを問い直す。
+
+応募127点の中から特別賞に選ばれ、大阪芸術大学の記念展で展示された。
+
+受賞：特別賞
+
+写真：大阪芸術大学" data-media="images/opt/nozui_netsuke.webp" data-link="">
+              <div class="thumb"><img src="images/opt/nozui_netsuke.webp" alt="記念展に展示された脳の根付" loading="lazy" decoding="async"></div>
+              <div class="card-body">
+                <span class="meta">2026.12.04–19 — 大阪芸術大学（大阪）</span>
+                <h5>高円宮殿下記念<br>根付コンペティション</h5>
+                <p>根付として制作・特別賞 受賞</p>
+                <div class="tags"><span class="tag">Netsuke</span><span class="tag">Award</span></div>
+              </div>
+              <div class="card-links" hidden>
+                <a href="https://prtimes.jp/main/html/rd/p/000000295.000044215.html">受賞発表（大学リリース）</a>
+                <a href="https://www.osaka-geidai.ac.jp/whatsnew/art_exhibition_netsuke18th">記念展の案内</a>
+              </div>
+            </article>
+
+            <article class="card reveal" data-title="SIGGRAPH Asia 2026" data-desc="コンピュータグラフィックスとインタラクティブ技術の国際会議 SIGGRAPH Asia 2026 のXR部門に採択され、マレーシアのクアラルンプールで展示した。12月3日には XR Talks に登壇し、作品について発表した。
+
+会期中に椅子型デバイスが壊れた際は、街の自動車修理工を訪ね、溶接で直して展示を続けた。
+
+論文：Brain Is Not Where Thinking Occurs: An XR Experience of Extracting and Destroying One&#39;s Own Brain" data-media="images/opt/nozui_siggraph.webp | images/opt/nozui_siggraph_2.webp | images/opt/nozui_siggraph_3.webp | images/opt/nozui_siggraph_4.webp" data-link="">
+              <div class="thumb"><img src="images/opt/nozui_siggraph.webp" alt="SIGGRAPH Asia 2026 の展示ブース" loading="lazy" decoding="async"></div>
+              <div class="card-body">
+                <span class="meta">2026.12.01–04 — マレーシア・クアラルンプール</span>
+                <h5>SIGGRAPH Asia 2026</h5>
+                <p>XR部門 採択・展示 / XR Talks 登壇</p>
+                <div class="tags"><span class="tag">Exhibition</span><span class="tag">Talk</span><span class="tag">Paper</span></div>
+              </div>
+              <div class="card-links" hidden>
+                <a href="https://doi.org/10.1145/3829342.3838202">論文</a>
+                <a href="https://sa2026.conference-schedule.org/?post_type=page&amp;p=15&amp;id=xr_147&amp;sess=sess279">発表プログラム</a>
+              </div>
+            </article>
+
+            <article class="card reveal" data-title="TAxT 2026 桃園科技藝術節" data-desc="台湾・桃園市のテクノロジーアートの芸術祭に、大阪芸術大学 安藤研究室として参加した、本作初の海外展示。
+
+これまでスタッフの介助が欠かせなかった体験を、Quest単体で動く台湾版として再設計。壊れにくいデバイスと、スタッフがいなくても体験できる仕組みを開発した。
+
+現地での設営はチームメンバーが担当。開幕式では桃園市の副市長らも出展作品を体験し、24日間の長期展示をやり遂げた。
+
+写真（体験の様子）：大阪芸術大学" data-media="images/opt/nozui_taiwan_2.webp | images/opt/nozui_taiwan.webp | images/opt/nozui_taiwan_4.webp | images/opt/nozui_taiwan_3.webp" data-link="">
+              <div class="thumb"><img src="images/opt/nozui_taiwan_2.webp" alt="台湾の会場に設営した展示" loading="lazy" decoding="async"></div>
+              <div class="card-body">
+                <span class="meta">2026.10.30–11.22 — 中原文創園區（台湾・桃園）</span>
+                <h5>TAxT 2026 桃園科技藝術節</h5>
+                <p>初の海外展示・24日間の長期展示</p>
+                <div class="tags"><span class="tag">Exhibition</span></div>
+              </div>
+              <div class="card-links" hidden>
+                <a href="https://www.osaka-geidai.ac.jp/topics/2026taxt">大学の記事</a>
+                <a href="https://www.taxt.tw/exhibition-detail/Artificial_Intelligence_and_Artificial_Intelligence_are_in_Conversation_1/">展示の公式ページ</a>
+                <a href="https://cycc.org.tw/zh-hant/2026taxt">芸術祭の案内</a>
+              </div>
+            </article>
+
+            <article class="card reveal" data-title="デジタル学園祭アワード S×PARK 2026" data-desc="25歳以下を対象としたデジタル作品のアワード。全国10組のファイナリストに選ばれ、梅田スカイビルで開催された Final Stage で展示した。IVRCでの反省をもとに改良した機材で、一般の来場者に体験してもらった。
+
+受賞：企業賞 Challenge Award Partner賞（株式会社ロボリューション）" data-media="images/opt/nozui_spark.webp" data-link="">
+              <div class="thumb"><img src="images/opt/nozui_spark.webp" alt="S×PARK での展示の様子" loading="lazy" decoding="async"></div>
+              <div class="card-body">
+                <span class="meta">2026.10.03–04 — 梅田スカイビル（大阪）</span>
+                <h5>デジタル学園祭アワード S×PARK 2026</h5>
+                <p>ファイナリスト・企業賞 受賞</p>
+                <div class="tags"><span class="tag">Exhibition</span><span class="tag">Award</span></div>
+              </div>
+              <div class="card-links" hidden>
+                <a href="https://www.spark-awards.com/">受賞結果</a>
+                <a href="https://dle.or.jp/new/20261118_8402/">開催レポート</a>
+              </div>
+            </article>
+
             <article class="card reveal" data-title="IVRC2026 一般部門 体験審査会" data-desc="Interverse Virtual Reality Challenge 2026（IVRC2026）一般部門に出展。応募107件の中から体験審査会に進んだ20作品の一つに選ばれ、2026年9月7日、日本バーチャルリアリティ学会 第31回大会（富山）の会場で来場者・審査員に体験してもらった。
 
 受賞：VR学会賞 / CRI・ミドルウェア賞
@@ -644,25 +741,6 @@ CRI・ミドルウェアの公式ブログ「はじめて！ IVRC 2026」でも�
                 <a href="https://criware.info/ivrc-2026/">CRIWARE 体験レポート</a>
               </div>
             </article>
-
-            <!-- TODO: 公式の結果発表が出たら、受賞名・写真・リンクを追記 -->
-            <article class="card reveal" data-title="デジタル学園祭アワード S×PARK" data-desc="25歳以下を対象としたデジタル作品のアワード「S×PARK」に応募し、梅田スカイビルで開催された Final Stage で展示。企業賞をいただいた。
-
-受賞の詳細は、公式の結果発表後に追記予定。" data-media="images/opt/nozui_spark.webp" data-link="https://www.spark-awards.com/">
-              <div class="thumb"><img src="images/opt/nozui_spark.webp" alt="S×PARK での展示の様子" loading="lazy" decoding="async"></div>
-              <div class="card-body">
-                <span class="meta">2026.10.03–04 — 梅田スカイビル</span>
-                <h5>デジタル学園祭アワード S×PARK</h5>
-                <p>企業賞 受賞（詳細は公式発表後に追記）</p>
-                <div class="tags"><span class="tag">Exhibition</span><span class="tag">Award</span></div>
-              </div>
-            </article>
-
-            <div class="more-note reveal">
-              <span class="more-dot"></span>
-              <p>ほかのコンペにも応募中です。<br>結果が出しだい、ここに追加していきます。</p>
-              <span class="more-en">More to come</span>
-            </div>
 
           </div>
         </div>
@@ -908,6 +986,7 @@ CRI・ミドルウェアの公式ブログ「はじめて！ IVRC 2026」でも�
         img.src = src;
         img.alt = title + ' ' + (i + 1);
         img.decoding = 'async';
+        img.addEventListener('load', () => img.classList.toggle('is-tall', img.naturalHeight > img.naturalWidth));
         if (i > 0) img.loading = 'lazy';
         img.addEventListener('error', () => {
           img.remove();
